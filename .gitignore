@@ -1,0 +1,11 @@
+# Original source video (too large for GitHub, converted version in assets/video/)
+Macwebsite.mov
+
+# OS files
+.DS_Store
+
+# Python cache
+__pycache__/
+
+# Design system generated files
+design-system/
