@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" class="grain-overlay">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History — Multnomah Athletic Club</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'mac-red': '#C41E3A',
+            'mac-red-hover': '#D42A46',
+            'deep': '#050505',
+            'surface': '#111111',
+            'elevated': '#1a1a1a',
+            'warm': '#a8927f',
+            'gold': '#c9b18c',
+          },
+          fontFamily: {
+            serif: ['Cormorant', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="font-sans">
+
+  <!-- ============================
+       HEADER (Fixed)
+       ============================ -->
+  <header
+    id="header"
+    class="fixed top-0 left-0 right-0 z-50 header-scrolled"
+  >
+    <div class="flex items-center justify-between px-6 md:px-10 py-5">
+      <!-- Hamburger Menu (Left) -->
+      <button
+        id="hamburger"
+        class="relative z-[70] flex flex-col items-center justify-center gap-[6px] w-10 h-10 cursor-pointer"
+        aria-label="Open navigation menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <!-- Logo (Center) -->
+      <div id="header-logo" class="absolute left-1/2 -translate-x-1/2 top-3">
+        <a href="index.html">
+          <img
+            src="assets/logo-white.png"
+            alt="Multnomah Athletic Club"
+            class="h-[160px] md:h-[200px] w-auto"
+          >
+        </a>
+      </div>
+
+      <!-- Spacer (Right) -->
+      <div class="w-10 h-10"></div>
+    </div>
+  </header>
+
+  <!-- ============================
+       SIDE PANEL (Slide-out Menu)
+       ============================ -->
+  <div id="panel-overlay" class="side-panel-overlay"></div>
+
+  <nav id="side-panel" class="side-panel" aria-label="Main navigation">
+    <div id="close-panel" class="close-btn" role="button" aria-label="Close navigation menu" tabindex="0"></div>
+
+    <div class="flex flex-col justify-center h-full px-12 md:px-16">
+      <p class="font-sans text-[0.65rem] tracking-[0.3em] uppercase text-warm/50 mb-10">
+        Navigation
+      </p>
+
+      <a href="index.html" class="menu-item">Home</a>
+      <a href="about.html" class="menu-item">About MAC</a>
+      <a href="events.html" class="menu-item">Events</a>
+      <a href="membership.html" class="menu-item">Membership</a>
+      <a href="wingedm.html" class="menu-item">WingedM</a>
+
+      <div class="mt-16 pt-8 border-t border-warm/10">
+        <p class="font-sans text-[0.6rem] tracking-[0.25em] uppercase text-warm/30">
+          Est. 1891 &mdash; Portland, Oregon
+        </p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================
+       HERO IMAGE
+       ============================ -->
+  <section class="relative w-full h-[60vh] md:h-[75vh] overflow-hidden">
+    <img
+      src="assets/History.jpg"
+      alt="Multnomah Athletic Club History"
+      class="absolute inset-0 w-full h-full object-cover"
+    >
+    <div class="absolute inset-0 bg-gradient-to-b from-deep/40 via-transparent to-deep"></div>
+  </section>
+
+  <!-- ============================
+       PAGE CONTENT
+       ============================ -->
+  <main class="bg-deep pt-16 md:pt-20 pb-20 md:pb-28">
+    <div class="max-w-3xl mx-auto px-6 md:px-10 text-center">
+
+      <!-- Page Title -->
+      <div class="reveal">
+        <p class="font-sans text-[0.65rem] tracking-[0.3em] uppercase text-warm/50 mb-6">
+          Since 1891
+        </p>
+        <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold tracking-wide mb-6" style="color: var(--text-primary);">
+          History
+        </h1>
+        <div class="footer-divider mx-auto mb-12"></div>
+      </div>
+
+      <!-- Origins -->
+      <div class="reveal mb-16">
+        <p class="font-sans text-base md:text-lg leading-relaxed" style="color: var(--text-muted);">
+          The club was established in February 1891 when members of the Portland Football and Cricket Team gathered to form a permanent athletic organization. Initially called the Multnomah Amateur Athletic Club, it quickly grew to over 300 members by November of that year.
+        </p>
+        <p class="font-sans text-base md:text-lg leading-relaxed mt-4" style="color: var(--text-muted);">
+          The organization initially rented space on the third floor of the Willamette Block on Second Street, where they built a gymnasium. The club soon expanded into track and field, football, and various other sports, becoming a significant athletic force in the Pacific Northwest.
+        </p>
+      </div>
+
+      <!-- Facility Evolution -->
+      <div class="reveal mb-16">
+        <h2 class="font-serif text-2xl md:text-3xl tracking-wide mb-8" style="color: var(--text-primary);">
+          Facility Evolution
+        </h2>
+        <div class="footer-divider mx-auto mb-10"></div>
+
+        <div class="space-y-8 text-left max-w-2xl mx-auto">
+          <div class="border-l-2 border-gold/30 pl-6">
+            <p class="font-serif text-xl text-gold mb-2">1893</p>
+            <p class="font-sans text-sm md:text-base leading-relaxed" style="color: var(--text-muted);">Relocated to a newly constructed clubhouse at 10th and Yamhill, the current site of downtown Portland's public library.</p>
+          </div>
+
+          <div class="border-l-2 border-gold/30 pl-6">
+            <p class="font-serif text-xl text-gold mb-2">1900</p>
+            <p class="font-sans text-sm md:text-base leading-relaxed" style="color: var(--text-muted);">Moved to a larger facility on Chapman Street (today's SW 18th Avenue) at the northeast corner of the club's playing fields, now Providence Park.</p>
+          </div>
+
+          <div class="border-l-2 border-gold/30 pl-6">
+            <p class="font-serif text-xl text-gold mb-2">1910</p>
+            <p class="font-sans text-sm md:text-base leading-relaxed" style="color: var(--text-muted);">The building was destroyed in a major fire that devastated several city blocks.</p>
+          </div>
+
+          <div class="border-l-2 border-gold/30 pl-6">
+            <p class="font-serif text-xl text-gold mb-2">1911</p>
+            <p class="font-sans text-sm md:text-base leading-relaxed" style="color: var(--text-muted);">A new facility was constructed on Salmon Street, designed by architect Morris Whitehouse. Former President Theodore Roosevelt dedicated the building in 1911, and it opened for regular use in 1912.</p>
+          </div>
+
+          <div class="border-l-2 border-gold/30 pl-6">
+            <p class="font-serif text-xl text-gold mb-2">1920s</p>
+            <p class="font-sans text-sm md:text-base leading-relaxed" style="color: var(--text-muted);">Playing fields and grandstands were deemed inadequate. The club established a separate association to build a large stadium on club property, which opened in 1926 and hosted football, baseball, and dog racing events until the club sold the structure to Portland in 1966.</p>
+          </div>
+
+          <div class="border-l-2 border-gold/30 pl-6">
+            <p class="font-serif text-xl text-gold mb-2">1960s–1970s</p>
+            <p class="font-sans text-sm md:text-base leading-relaxed" style="color: var(--text-muted);">The club undertook an ambitious three-phase expansion program. Phase I added the eastern portion of the current building. Phase II involved demolishing the 1912 clubhouse and constructing a much larger western section. Phase III added a major parking facility with tennis courts and gymnastics rooms on upper levels.</p>
+          </div>
+        </div>
+
+        <p class="font-sans text-base md:text-lg leading-relaxed mt-8" style="color: var(--text-muted);">
+          A subsequent western expansion, named for longtime trainer Joe Loprinzi, created the modern MAC facility.
+        </p>
+      </div>
+
+      <!-- Modern Facility -->
+      <div class="reveal mb-16">
+        <h2 class="font-serif text-2xl md:text-3xl tracking-wide mb-6" style="color: var(--text-primary);">
+          Modern Facility
+        </h2>
+        <div class="footer-divider mx-auto mb-8"></div>
+        <p class="font-sans text-base md:text-lg leading-relaxed" style="color: var(--text-muted);">
+          The contemporary MAC comprises 600,000 square feet across eight levels, featuring three swimming pools, an indoor track, expanded court capacity, multiple restaurants, and meeting spaces.
+        </p>
+      </div>
+
+      <!-- Organizational Changes -->
+      <div class="reveal mb-16">
+        <h2 class="font-serif text-2xl md:text-3xl tracking-wide mb-6" style="color: var(--text-primary);">
+          Organizational Changes
+        </h2>
+        <div class="footer-divider mx-auto mb-8"></div>
+        <p class="font-sans text-base md:text-lg leading-relaxed" style="color: var(--text-muted);">
+          The word &ldquo;Amateur&rdquo; was removed from the club's name in 1936.
+        </p>
+        <p class="font-sans text-base md:text-lg leading-relaxed mt-4" style="color: var(--text-muted);">
+          In 1977, the board granted full member privileges to women, who had previously participated in limited social events and athletic activities as non-voting family members. Six women have since served as club president.
+        </p>
+      </div>
+
+      <!-- Current Status -->
+      <div class="reveal mb-16">
+        <h2 class="font-serif text-2xl md:text-3xl tracking-wide mb-6" style="color: var(--text-primary);">
+          Today
+        </h2>
+        <div class="footer-divider mx-auto mb-8"></div>
+        <p class="font-sans text-base md:text-lg leading-relaxed" style="color: var(--text-muted);">
+          Today, MAC serves more than 22,000 members. The organization has shifted emphasis from sponsoring competitive MAC teams to offering comprehensive physical conditioning programs, diverse activities including travel and education, and expanded athletic and social facilities.
+        </p>
+        <p class="font-sans text-base md:text-lg leading-relaxed mt-4" style="color: var(--text-muted);">
+          The club continues hosting regional and national sports tournaments and makes facilities available to local school teams.
+        </p>
+      </div>
+
+      <!-- MAC Archives -->
+      <div class="reveal mb-16">
+        <h2 class="font-serif text-2xl md:text-3xl tracking-wide mb-6" style="color: var(--text-primary);">
+          MAC Archives
+        </h2>
+        <div class="footer-divider mx-auto mb-8"></div>
+        <p class="font-sans text-base md:text-lg leading-relaxed" style="color: var(--text-muted);">
+          Established in 2011, the archives preserve historical materials including paper records and club publications, photographs in various formats, and three-dimensional artifacts such as medals, trophies, team sportswear, and memorabilia — spanning 1891 to present.
+        </p>
+        <p class="font-sans text-base md:text-lg leading-relaxed mt-4" style="color: var(--text-muted);">
+          Notable holdings include early member ledgers, bylaws, sports competition programs, newspaper articles, complete board minutes (December 1893–February 1895 and 1901–present), football team photos from the 1890s, theatrical production photographs, and images taken by founder A.B. McAlpin.
+        </p>
+
+        <div class="mt-8 text-left max-w-lg mx-auto">
+          <p class="font-sans text-sm font-medium tracking-wide uppercase mb-4" style="color: var(--accent-warm);">Publications in Archives</p>
+          <div class="space-y-2">
+            <p class="font-sans text-sm" style="color: var(--text-muted);"><span style="color: var(--text-primary);">The Winged M Chat</span> — February 1907 – January 1908</p>
+            <p class="font-sans text-sm" style="color: var(--text-muted);"><span style="color: var(--text-primary);">The Winged M Bulletin</span> — weekly, 1915–1938</p>
+            <p class="font-sans text-sm" style="color: var(--text-muted);"><span style="color: var(--text-primary);">The Winged M</span> — monthly magazine, 1938–present</p>
+          </div>
+        </div>
+
+        <p class="font-sans text-base md:text-lg leading-relaxed mt-8" style="color: var(--text-muted);">
+          Additional materials are held at the Oregon Historical Society, including nearly complete Winged M sets, 19 scrapbooks, architectural files, and photographic materials. Multnomah County Library houses some early publications.
+        </p>
+      </div>
+
+      <!-- Archive Access -->
+      <div class="reveal">
+        <h2 class="font-serif text-2xl md:text-3xl tracking-wide mb-6" style="color: var(--text-primary);">
+          Archive Access
+        </h2>
+        <div class="footer-divider mx-auto mb-8"></div>
+        <p class="font-sans text-base md:text-lg leading-relaxed" style="color: var(--text-muted);">
+          Access is limited and by request only. Materials must be examined on premises under supervision and cannot be removed. Portions of records are restricted. The club provides document and photograph copies for a fee. Commercial or publication use requires advance permission and negotiated fees.
+        </p>
+        <p class="font-sans text-base md:text-lg leading-relaxed mt-4">
+          <span style="color: var(--accent-warm);">Contact:</span> <span style="color: var(--text-muted);">archives@themac.com</span>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================
+       FOOTER
+       ============================ -->
+  <footer class="bg-surface border-t border-warm/5">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+
+        <!-- Column 1: Hours -->
+        <div class="reveal">
+          <div class="footer-divider"></div>
+          <h3 class="font-serif text-xl tracking-wider text-warm mb-6">Hours</h3>
+          <div class="space-y-2 text-sm leading-relaxed">
+            <div class="flex justify-between max-w-[220px]">
+              <span style="color: var(--text-muted);">Mon – Fri</span>
+              <span style="color: var(--text-primary);">5:00a – 11:00p</span>
+            </div>
+            <div class="flex justify-between max-w-[220px]">
+              <span style="color: var(--text-muted);">Saturday</span>
+              <span style="color: var(--text-primary);">6:00a – 11:00p</span>
+            </div>
+            <div class="flex justify-between max-w-[220px]">
+              <span style="color: var(--text-muted);">Sunday</span>
+              <span style="color: var(--text-primary);">6:00a – 9:00p</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Location -->
+        <div class="reveal" style="transition-delay: 0.15s;">
+          <div class="footer-divider"></div>
+          <h3 class="font-serif text-xl tracking-wider text-warm mb-6">Location</h3>
+          <div class="space-y-1 text-sm leading-relaxed" style="color: var(--text-muted);">
+            <p style="color: var(--text-primary);">1849 SW Salmon Street</p>
+            <p>Portland, OR 97205</p>
+            <p class="pt-3">(503) 223-6251</p>
+            <p>info@themac.com</p>
+          </div>
+        </div>
+
+        <!-- Column 3: Social / Connect -->
+        <div class="reveal" style="transition-delay: 0.3s;">
+          <div class="footer-divider"></div>
+          <h3 class="font-serif text-xl tracking-wider text-warm mb-6">Connect</h3>
+          <div class="flex gap-3 mb-6">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"/>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+              </svg>
+            </a>
+          </div>
+          <p class="text-xs" style="color: var(--text-dim);">
+            Follow us for updates on events,<br>
+            athletics, and club life.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-warm/5">
+      <div class="max-w-6xl mx-auto px-6 md:px-10 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+        <p class="text-[0.65rem] tracking-[0.15em] uppercase" style="color: var(--text-dim);">
+          &copy; 2026 Multnomah Athletic Club. All rights reserved.
+        </p>
+        <div class="flex gap-6">
+          <a href="#" class="text-[0.65rem] tracking-[0.15em] uppercase transition-colors duration-300 hover:text-warm" style="color: var(--text-dim);">Privacy</a>
+          <a href="#" class="text-[0.65rem] tracking-[0.15em] uppercase transition-colors duration-300 hover:text-warm" style="color: var(--text-dim);">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

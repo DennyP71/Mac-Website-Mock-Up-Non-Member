@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" class="grain-overlay">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About MAC — Multnomah Athletic Club</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'mac-red': '#C41E3A',
+            'mac-red-hover': '#D42A46',
+            'deep': '#050505',
+            'surface': '#111111',
+            'elevated': '#1a1a1a',
+            'warm': '#a8927f',
+            'gold': '#c9b18c',
+          },
+          fontFamily: {
+            serif: ['Cormorant', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="font-sans">
+
+  <!-- ============================
+       HEADER (Fixed)
+       ============================ -->
+  <header
+    id="header"
+    class="fixed top-0 left-0 right-0 z-50 header-scrolled"
+  >
+    <div class="flex items-center justify-between px-6 md:px-10 py-5">
+      <!-- Hamburger Menu (Left) -->
+      <button
+        id="hamburger"
+        class="relative z-[70] flex flex-col items-center justify-center gap-[6px] w-10 h-10 cursor-pointer"
+        aria-label="Open navigation menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <!-- Logo (Center) -->
+      <div id="header-logo" class="absolute left-1/2 -translate-x-1/2 top-3">
+        <a href="index.html">
+          <img
+            src="assets/logo-white.png"
+            alt="Multnomah Athletic Club"
+            class="h-[160px] md:h-[200px] w-auto"
+          >
+        </a>
+      </div>
+
+      <!-- Spacer (Right) -->
+      <div class="w-10 h-10"></div>
+    </div>
+  </header>
+
+  <!-- ============================
+       SIDE PANEL (Slide-out Menu)
+       ============================ -->
+  <div id="panel-overlay" class="side-panel-overlay"></div>
+
+  <nav id="side-panel" class="side-panel" aria-label="Main navigation">
+    <div id="close-panel" class="close-btn" role="button" aria-label="Close navigation menu" tabindex="0"></div>
+
+    <div class="flex flex-col justify-center h-full px-12 md:px-16">
+      <p class="font-sans text-[0.65rem] tracking-[0.3em] uppercase text-warm/50 mb-10">
+        Navigation
+      </p>
+
+      <a href="index.html" class="menu-item">Home</a>
+      <a href="about.html" class="menu-item" style="color: var(--accent-warm);">About MAC</a>
+      <a href="events.html" class="menu-item">Events</a>
+      <a href="membership.html" class="menu-item">Membership</a>
+      <a href="wingedm.html" class="menu-item">WingedM</a>
+
+      <div class="mt-16 pt-8 border-t border-warm/10">
+        <p class="font-sans text-[0.6rem] tracking-[0.25em] uppercase text-warm/30">
+          Est. 1891 &mdash; Portland, Oregon
+        </p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================
+       HERO IMAGE
+       ============================ -->
+  <section class="relative w-full h-[60vh] md:h-[75vh] overflow-hidden">
+    <img
+      src="assets/Desk.gif"
+      alt="Multnomah Athletic Club"
+      class="absolute inset-0 w-full h-full object-cover"
+    >
+    <div class="absolute inset-0 bg-gradient-to-b from-deep/40 via-transparent to-deep"></div>
+  </section>
+
+  <!-- ============================
+       PAGE CONTENT
+       ============================ -->
+  <main class="bg-deep pt-16 md:pt-20 pb-20 md:pb-28">
+    <div class="max-w-3xl mx-auto px-6 md:px-10 text-center">
+
+      <!-- Page Title -->
+      <div class="reveal">
+        <p class="font-sans text-[0.65rem] tracking-[0.3em] uppercase text-warm/50 mb-6">
+          Est. 1891
+        </p>
+        <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold tracking-wide mb-6" style="color: var(--text-primary);">
+          About MAC
+        </h1>
+        <div class="footer-divider mx-auto mb-12"></div>
+      </div>
+
+      <!-- Introduction -->
+      <div class="reveal mb-16">
+        <p class="font-sans text-base md:text-lg leading-relaxed" style="color: var(--text-muted);">
+          Multnomah Athletic Club serves 20,000 members. The clubhouse occupies 600,000 square feet of space along historic Salmon Street in downtown Portland and overlooks Providence Park.
+        </p>
+      </div>
+
+      <!-- Mission Statement -->
+      <div class="reveal mb-16">
+        <h2 class="font-serif text-2xl md:text-3xl tracking-wide mb-6" style="color: var(--text-primary);">
+          Our Mission
+        </h2>
+        <div class="footer-divider mx-auto mb-8"></div>
+        <p class="font-sans text-base md:text-lg leading-relaxed italic" style="color: var(--accent-warm);">
+          &ldquo;Enrich lives, foster friendships and build upon our traditions of excellence in athletic, social and educational programs.&rdquo;
+        </p>
+      </div>
+
+      <!-- Facility -->
+      <div class="reveal mb-16">
+        <h2 class="font-serif text-2xl md:text-3xl tracking-wide mb-6" style="color: var(--text-primary);">
+          Facility
+        </h2>
+        <div class="footer-divider mx-auto mb-8"></div>
+        <p class="font-sans text-base md:text-lg leading-relaxed mb-8" style="color: var(--text-muted);">
+          The eight-level main clubhouse features world-class facilities designed for every aspect of athletic and social life.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm max-w-xl mx-auto">
+          <div class="py-3 px-4 border border-warm/10 rounded" style="color: var(--text-muted);">Multiple Restaurants</div>
+          <div class="py-3 px-4 border border-warm/10 rounded" style="color: var(--text-muted);">Swimming Pools</div>
+          <div class="py-3 px-4 border border-warm/10 rounded" style="color: var(--text-muted);">Tennis &amp; Racquet Courts</div>
+          <div class="py-3 px-4 border border-warm/10 rounded" style="color: var(--text-muted);">Exercise Studios</div>
+          <div class="py-3 px-4 border border-warm/10 rounded" style="color: var(--text-muted);">Weight &amp; Conditioning</div>
+          <div class="py-3 px-4 border border-warm/10 rounded" style="color: var(--text-muted);">Ballrooms &amp; Banquet Facilities</div>
+          <div class="py-3 px-4 border border-warm/10 rounded" style="color: var(--text-muted);">600+ Car Covered Parking</div>
+          <div class="py-3 px-4 border border-warm/10 rounded" style="color: var(--text-muted);">Short-Term Child Care</div>
+        </div>
+        <p class="font-sans text-base md:text-lg leading-relaxed mt-8" style="color: var(--text-muted);">
+          Activities are offered for men and women of all ages. Short-term child care is available while parents use the club. Top-rated instruction and coaching is available in many sports.
+        </p>
+        <p class="font-sans text-base md:text-lg leading-relaxed mt-4" style="color: var(--text-muted);">
+          The clubhouse is also host to a variety of local, regional and national sporting competitions throughout the year and has been a venue for international championships on more than one occasion.
+        </p>
+      </div>
+
+      <!-- Explore Blocks -->
+      <div class="reveal mb-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <!-- History -->
+          <a href="history.html" class="group relative block aspect-square overflow-hidden border-2 border-gold/50 transition-colors duration-300 hover:border-gold">
+            <img src="assets/History.jpg" alt="History" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-black/40 transition-colors duration-300 group-hover:bg-black/55"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="font-serif text-2xl md:text-3xl tracking-wide text-white">History</span>
+            </div>
+          </a>
+          <!-- Dining -->
+          <a href="dining.html" class="group relative block aspect-square overflow-hidden border-2 border-gold/50 transition-colors duration-300 hover:border-gold">
+            <img src="assets/Food.webp" alt="Dining" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-black/40 transition-colors duration-300 group-hover:bg-black/55"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="font-serif text-2xl md:text-3xl tracking-wide text-white">Dining</span>
+            </div>
+          </a>
+          <!-- Multnomah Athletic Foundation -->
+          <a href="foundation.html" class="group relative block aspect-square overflow-hidden border-2 border-gold/50 transition-colors duration-300 hover:border-gold">
+            <img src="assets/Foundation.jpeg" alt="Multnomah Athletic Foundation" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-black/40 transition-colors duration-300 group-hover:bg-black/55"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-center px-4">
+              <span class="font-serif text-2xl md:text-3xl tracking-wide text-white leading-tight">Multnomah Athletic<br>Foundation</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="reveal">
+        <h2 class="font-serif text-2xl md:text-3xl tracking-wide mb-6" style="color: var(--text-primary);">
+          Contact
+        </h2>
+        <div class="footer-divider mx-auto mb-8"></div>
+        <div class="space-y-3 text-base" style="color: var(--text-muted);">
+          <p style="color: var(--text-primary);">1849 SW Salmon Street, Portland, OR 97205</p>
+          <p><span style="color: var(--accent-warm);">General:</span> (503) 223-6251 &nbsp;|&nbsp; info@themac.com</p>
+          <p><span style="color: var(--accent-warm);">Media:</span> (503) 517-7229 &nbsp;|&nbsp; media@themac.com</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================
+       FOOTER
+       ============================ -->
+  <footer class="bg-surface border-t border-warm/5">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+
+        <!-- Column 1: Hours -->
+        <div class="reveal">
+          <div class="footer-divider"></div>
+          <h3 class="font-serif text-xl tracking-wider text-warm mb-6">Hours</h3>
+          <div class="space-y-2 text-sm leading-relaxed">
+            <div class="flex justify-between max-w-[220px]">
+              <span style="color: var(--text-muted);">Mon – Fri</span>
+              <span style="color: var(--text-primary);">5:00a – 11:00p</span>
+            </div>
+            <div class="flex justify-between max-w-[220px]">
+              <span style="color: var(--text-muted);">Saturday</span>
+              <span style="color: var(--text-primary);">6:00a – 11:00p</span>
+            </div>
+            <div class="flex justify-between max-w-[220px]">
+              <span style="color: var(--text-muted);">Sunday</span>
+              <span style="color: var(--text-primary);">6:00a – 9:00p</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Location -->
+        <div class="reveal" style="transition-delay: 0.15s;">
+          <div class="footer-divider"></div>
+          <h3 class="font-serif text-xl tracking-wider text-warm mb-6">Location</h3>
+          <div class="space-y-1 text-sm leading-relaxed" style="color: var(--text-muted);">
+            <p style="color: var(--text-primary);">1849 SW Salmon Street</p>
+            <p>Portland, OR 97205</p>
+            <p class="pt-3">(503) 223-6251</p>
+            <p>info@themac.com</p>
+          </div>
+        </div>
+
+        <!-- Column 3: Social / Connect -->
+        <div class="reveal" style="transition-delay: 0.3s;">
+          <div class="footer-divider"></div>
+          <h3 class="font-serif text-xl tracking-wider text-warm mb-6">Connect</h3>
+          <div class="flex gap-3 mb-6">
+            <!-- Instagram -->
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <!-- X / Twitter -->
+            <a href="#" class="social-icon" aria-label="X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="social-icon" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"/>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+              </svg>
+            </a>
+          </div>
+          <p class="text-xs" style="color: var(--text-dim);">
+            Follow us for updates on events,<br>
+            athletics, and club life.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-warm/5">
+      <div class="max-w-6xl mx-auto px-6 md:px-10 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+        <p class="text-[0.65rem] tracking-[0.15em] uppercase" style="color: var(--text-dim);">
+          &copy; 2026 Multnomah Athletic Club. All rights reserved.
+        </p>
+        <div class="flex gap-6">
+          <a href="#" class="text-[0.65rem] tracking-[0.15em] uppercase transition-colors duration-300 hover:text-warm" style="color: var(--text-dim);">Privacy</a>
+          <a href="#" class="text-[0.65rem] tracking-[0.15em] uppercase transition-colors duration-300 hover:text-warm" style="color: var(--text-dim);">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" class="grain-overlay">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dining — Multnomah Athletic Club</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'mac-red': '#C41E3A',
+            'mac-red-hover': '#D42A46',
+            'deep': '#050505',
+            'surface': '#111111',
+            'elevated': '#1a1a1a',
+            'warm': '#a8927f',
+            'gold': '#c9b18c',
+          },
+          fontFamily: {
+            serif: ['Cormorant', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/custom.css">
+
+  <style>
+    .dining-square {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border: 2px solid rgba(201, 177, 140, 0.4);
+      transition: border-color 0.3s ease;
+    }
+    .dining-square:hover {
+      border-color: rgba(201, 177, 140, 0.9);
+    }
+    @media (min-width: 768px) {
+      .dining-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+      .dining-square {
+        height: 50vh;
+      }
+    }
+    @media (max-width: 767px) {
+      .dining-square {
+        height: 75vh;
+        margin-bottom: 1.25rem;
+      }
+      .dining-square:last-child {
+        margin-bottom: 0;
+      }
+    }
+    .dining-square img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .dining-square:hover img {
+      transform: scale(1.05);
+    }
+    .dining-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      transition: background 0.4s ease;
+    }
+    .dining-square:hover .dining-overlay {
+      background: rgba(0, 0, 0, 0.7);
+    }
+    .dining-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+    .dining-hours {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease;
+    }
+    .dining-square:hover .dining-hours {
+      max-height: 200px;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="font-sans">
+
+  <!-- ============================
+       HEADER (Fixed)
+       ============================ -->
+  <header
+    id="header"
+    class="fixed top-0 left-0 right-0 z-50 header-scrolled"
+  >
+    <div class="flex items-center justify-between px-6 md:px-10 py-5">
+      <button
+        id="hamburger"
+        class="relative z-[70] flex flex-col items-center justify-center gap-[6px] w-10 h-10 cursor-pointer"
+        aria-label="Open navigation menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <div id="header-logo" class="absolute left-1/2 -translate-x-1/2 top-3">
+        <a href="index.html">
+          <img
+            src="assets/logo-white.png"
+            alt="Multnomah Athletic Club"
+            class="h-[160px] md:h-[200px] w-auto"
+          >
+        </a>
+      </div>
+
+      <div class="w-10 h-10"></div>
+    </div>
+  </header>
+
+  <!-- ============================
+       SIDE PANEL (Slide-out Menu)
+       ============================ -->
+  <div id="panel-overlay" class="side-panel-overlay"></div>
+
+  <nav id="side-panel" class="side-panel" aria-label="Main navigation">
+    <div id="close-panel" class="close-btn" role="button" aria-label="Close navigation menu" tabindex="0"></div>
+
+    <div class="flex flex-col justify-center h-full px-12 md:px-16">
+      <p class="font-sans text-[0.65rem] tracking-[0.3em] uppercase text-warm/50 mb-10">
+        Navigation
+      </p>
+
+      <a href="index.html" class="menu-item">Home</a>
+      <a href="about.html" class="menu-item">About MAC</a>
+      <a href="events.html" class="menu-item">Events</a>
+      <a href="membership.html" class="menu-item">Membership</a>
+      <a href="wingedm.html" class="menu-item">WingedM</a>
+
+      <div class="mt-16 pt-8 border-t border-warm/10">
+        <p class="font-sans text-[0.6rem] tracking-[0.25em] uppercase text-warm/30">
+          Est. 1891 &mdash; Portland, Oregon
+        </p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================
+       INTRO SECTION
+       ============================ -->
+  <section class="bg-deep pt-40 md:pt-48 pb-16 md:pb-20">
+    <div class="max-w-3xl mx-auto px-6 md:px-10 text-center">
+      <div class="reveal">
+        <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold tracking-wide mb-6" style="color: var(--text-primary);">
+          Dining
+        </h1>
+        <div class="footer-divider mx-auto mb-8"></div>
+        <p class="font-sans text-base md:text-lg leading-relaxed" style="color: var(--text-muted);">
+          Gourmet, family-friendly, and on-the-go — MAC offers a dining experience for everyone's tastes. Learn more about our restaurant offerings below.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Break -->
+  <section class="bg-deep pb-12 md:pb-16">
+    <div class="max-w-3xl mx-auto px-6 md:px-10 text-center">
+      <div class="reveal">
+        <div class="flex items-center gap-6">
+          <div class="flex-1 h-px bg-gold/20"></div>
+          <h2 class="font-serif text-2xl md:text-3xl tracking-wide" style="color: var(--accent-warm);">MAC Restaurants</h2>
+          <div class="flex-1 h-px bg-gold/20"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       DINING — 4 SQUARES
+       ============================ -->
+  <div class="dining-grid px-4 md:px-6 pb-6 bg-deep">
+
+    <!-- The Sports Pub -->
+    <div class="dining-square">
+      <img src="assets/sports-pub.png" alt="The Sports Pub">
+      <div class="dining-overlay"></div>
+      <div class="dining-content">
+        <h2 class="font-serif text-3xl md:text-4xl tracking-wide text-white mb-3">The Sports Pub</h2>
+        <div class="footer-divider mx-auto mb-4"></div>
+        <p class="font-sans text-sm md:text-base leading-relaxed max-w-md" style="color: var(--text-muted);">
+          Your everyday destination for the food you know you want. The Sports Pub's casual atmosphere combines with a robust menu of fresh pub classics to keep you coming back.
+        </p>
+        <div class="dining-hours mt-4">
+          <div class="space-y-1 text-xs" style="color: var(--accent-warm);">
+            <p>Mon–Fri: 6am – 10:30pm</p>
+            <p>Saturday: 11am – 10:30pm</p>
+            <p>Sunday: 11am – 8pm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1891 -->
+    <div class="dining-square">
+      <img src="assets/1891.jpg" alt="1891 Restaurant">
+      <div class="dining-overlay"></div>
+      <div class="dining-content">
+        <h2 class="font-serif text-3xl md:text-4xl tracking-wide text-white mb-3">1891</h2>
+        <div class="footer-divider mx-auto mb-4"></div>
+        <p class="font-sans text-sm md:text-base leading-relaxed max-w-md" style="color: var(--text-muted);">
+          1891 offers a more intimate and sophisticated dining experience. Menus change with the season and are complemented by an extensive wine list featuring many Pacific Northwest varietals along with hand-crafted cocktails.
+        </p>
+        <div class="dining-hours mt-4">
+          <div class="space-y-1 text-xs" style="color: var(--accent-warm);">
+            <p>Lunch: Friday only, 11am – 3pm</p>
+            <p>Dinner: Tue–Sat, 4pm – 9:30pm</p>
+            <p>Sun &amp; Mon: Closed</p>
+            <p class="pt-2 text-white/60">(503) 517-6630 &nbsp;|&nbsp; OpenTable</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sun Deck Dining -->
+    <div class="dining-square">
+      <img src="assets/sun-deck.jpg" alt="Sun Deck Dining">
+      <div class="dining-overlay"></div>
+      <div class="dining-content">
+        <h2 class="font-serif text-3xl md:text-4xl tracking-wide text-white mb-3">Sun Deck Dining</h2>
+        <div class="footer-divider mx-auto mb-4"></div>
+        <p class="font-sans text-sm md:text-base leading-relaxed max-w-md" style="color: var(--text-muted);">
+          When the weather is right, there's no better place to be than MAC's rooftop oasis. The Sunset Bistro serves gourmet fare while Splash offers family favorites in a casual setting.
+        </p>
+        <div class="dining-hours mt-4">
+          <div class="space-y-1 text-xs" style="color: var(--accent-warm);">
+            <p>Closed for the Season</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Joe's -->
+    <div class="dining-square">
+      <img src="assets/joes.jpg" alt="Joe's">
+      <div class="dining-overlay"></div>
+      <div class="dining-content">
+        <h2 class="font-serif text-3xl md:text-4xl tracking-wide text-white mb-3">Joe&rsquo;s</h2>
+        <div class="footer-divider mx-auto mb-4"></div>
+        <p class="font-sans text-sm md:text-base leading-relaxed max-w-md" style="color: var(--text-muted);">
+          For the MAC member on the move, Joe's and its Grab &amp; Go menu feature fresh, house-made pastries, salads, sandwiches, and more served with quality and convenience in mind.
+        </p>
+        <div class="dining-hours mt-4">
+          <div class="space-y-1 text-xs" style="color: var(--accent-warm);">
+            <p>Mon–Fri: 7am – 7pm</p>
+            <p>Saturday: 8am – 4pm</p>
+            <p>Sunday: 8am – 2pm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============================
+       FOOTER
+       ============================ -->
+  <footer class="bg-surface border-t border-warm/5">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+
+        <div class="reveal">
+          <div class="footer-divider"></div>
+          <h3 class="font-serif text-xl tracking-wider text-warm mb-6">Hours</h3>
+          <div class="space-y-2 text-sm leading-relaxed">
+            <div class="flex justify-between max-w-[220px]">
+              <span style="color: var(--text-muted);">Mon – Fri</span>
+              <span style="color: var(--text-primary);">5:00a – 11:00p</span>
+            </div>
+            <div class="flex justify-between max-w-[220px]">
+              <span style="color: var(--text-muted);">Saturday</span>
+              <span style="color: var(--text-primary);">6:00a – 11:00p</span>
+            </div>
+            <div class="flex justify-between max-w-[220px]">
+              <span style="color: var(--text-muted);">Sunday</span>
+              <span style="color: var(--text-primary);">6:00a – 9:00p</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" style="transition-delay: 0.15s;">
+          <div class="footer-divider"></div>
+          <h3 class="font-serif text-xl tracking-wider text-warm mb-6">Location</h3>
+          <div class="space-y-1 text-sm leading-relaxed" style="color: var(--text-muted);">
+            <p style="color: var(--text-primary);">1849 SW Salmon Street</p>
+            <p>Portland, OR 97205</p>
+            <p class="pt-3">(503) 223-6251</p>
+            <p>info@themac.com</p>
+          </div>
+        </div>
+
+        <div class="reveal" style="transition-delay: 0.3s;">
+          <div class="footer-divider"></div>
+          <h3 class="font-serif text-xl tracking-wider text-warm mb-6">Connect</h3>
+          <div class="flex gap-3 mb-6">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"/>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+              </svg>
+            </a>
+          </div>
+          <p class="text-xs" style="color: var(--text-dim);">
+            Follow us for updates on events,<br>
+            athletics, and club life.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="border-t border-warm/5">
+      <div class="max-w-6xl mx-auto px-6 md:px-10 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+        <p class="text-[0.65rem] tracking-[0.15em] uppercase" style="color: var(--text-dim);">
+          &copy; 2026 Multnomah Athletic Club. All rights reserved.
+        </p>
+        <div class="flex gap-6">
+          <a href="#" class="text-[0.65rem] tracking-[0.15em] uppercase transition-colors duration-300 hover:text-warm" style="color: var(--text-dim);">Privacy</a>
+          <a href="#" class="text-[0.65rem] tracking-[0.15em] uppercase transition-colors duration-300 hover:text-warm" style="color: var(--text-dim);">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

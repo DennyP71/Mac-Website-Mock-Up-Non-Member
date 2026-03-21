@@ -42,7 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- Header Scroll Effect ---
+  // --- Header Scroll Effect & Logo Fade ---
+  const headerLogo = document.getElementById('header-logo');
   let lastScroll = 0;
 
   function handleScroll() {
@@ -52,6 +53,28 @@ document.addEventListener('DOMContentLoaded', () => {
       header.classList.add('header-scrolled');
     } else {
       header.classList.remove('header-scrolled');
+    }
+
+    // Fade logo out as user scrolls
+    if (headerLogo) {
+      const heroVideo = document.getElementById('hero-video');
+      const heroSection = document.querySelector('section');
+      const heroHeight = heroVideo ? window.innerHeight : (heroSection ? heroSection.offsetHeight : 300);
+      const fadeStart = heroHeight * 0.3;
+      const fadeEnd = heroHeight * 0.75;
+
+      let logoOpacity;
+      if (scrollY <= fadeStart) {
+        logoOpacity = 1;
+      } else if (scrollY >= fadeEnd) {
+        logoOpacity = 0;
+      } else {
+        logoOpacity = 1 - (scrollY - fadeStart) / (fadeEnd - fadeStart);
+      }
+
+      // Override both the CSS animation and inline style
+      headerLogo.style.setProperty('opacity', String(logoOpacity), 'important');
+      headerLogo.style.pointerEvents = logoOpacity === 0 ? 'none' : '';
     }
 
     lastScroll = scrollY;
